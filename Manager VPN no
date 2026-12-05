@@ -1,0 +1,17 @@
+import SwiftUI
+
+struct ContentView: View {
+    @StateObject private var vpn = VPNManager()
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Connor")
+                .font(.largeTitle.bold())
+            Text(vpn.status)
+            Button(vpn.isConnected ? "Desconectar" : "Conectar") {
+                vpn.toggle()
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .padding()
+    }
+}
